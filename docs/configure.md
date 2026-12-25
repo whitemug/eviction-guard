@@ -103,7 +103,7 @@ metadata:
 
 There is no same-namespace deny in the operator. Treat this as privileged: restrict who may create Policies, who may set `scale-backend`, and how ClusterRole patch rights are scoped ([SECURITY](../SECURITY.md)).
 
-Examples: `examples/policy-spot.yaml`, `policy-cordon.yaml`, `policy-custom-signals.yaml`, `policy-named-pool.yaml`, `policy-keda-*.yaml`.
+Examples: `examples/policy-spot.yaml`, `policy-cordon.yaml`, `policy-custom-signals.yaml`, `policy-eks-nth.yaml`, `policy-named-pool.yaml`, `policy-keda-*.yaml`.
 
 ## 2. Workload opt-in
 
