@@ -1,0 +1,56 @@
+# EKS self-managed / ASG nodes handled by AWS Node Termination Handler (NTH).
+# NTH's default cordon+drain is already covered by the built-in NodeCordoned
+# signal and by OutOfService when NTH runs with enableOutOfServiceTaint=true.
+# The NTH taint recipes below are optional: they only fire when NTH runs with
+# taintNode=true (--taint-node / TAINT_NODE), and then give notice before NTH
+# cordons the node. NTH sets the event ID as the taint value and takes the
+# effect from --taint-effect (default NoSchedule), so match on the key only.
+apiVersion: eviction-guard.io/v1alpha1
+kind: EvictionGuardPolicy
+metadata:
+  name: eks-nth
+spec:
+  # Optional: narrow to the ASG or pool NTH manages, for example:
+  # nodeFilter:
+  #   labelSelector:
+  #     matchLabels:
+  #       lifecycle: spot
+  disruptionSignals:
+    - KarpenterDisrupted
+    - KarpenterDeleteRequested
+    - OutOfService
+    - NodeCordoned
+  customSignals:
+    # EC2 Spot interruption notice (IMDS or SQS mode)
+    - name: NTHSpotInterruption
+      taint:
+        key: aws-node-termination-handler/spot-itn
+    # Scheduled EC2 maintenance event
+    - name: NTHScheduledMaintenance
+      taint:
+        key: aws-node-termination-handler/scheduled-maintenance
+    # ASG scale-in / termination lifecycle hook
+    - name: NTHASGLifecycleTermination
+      taint:
+        key: aws-node-termination-handler/asg-lifecycle-termination
+    # EC2 rebalance recommendation
+    - name: NTHRebalanceRecommendation
+      taint:
+        key: aws-node-termination-handler/rebalance-recommendation
+  spareReplicas: 1
+  maxBuffer: 4
+  maxConcurrentWindows: 8
+  # Spot / ASG drains should fail open sooner than the 2h default.
+  maxWindow: 15m
+  backends:
+    deployment:
+      apiVersion: apps/v1
+      kind: Deployment
+      patches:
+        - path: spec.replicas
+    hpa:
+      apiVersion: autoscaling/v1
+      kind: HorizontalPodAutoscaler
+      patches:
+        - path: spec.minReplicas
+  scaleBackAfter: 1m

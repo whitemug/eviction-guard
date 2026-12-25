@@ -9,4 +9,4 @@ kubectl apply -f examples/workload.yaml
 
 `policy-spot.yaml` matches Spot nodes. `workload.yaml` opts in one Deployment.
 
-The other files in this directory are optional: cordon and pool filters, HPA, KEDA, and Argo CD. The guides link the file you need.
+The other files in this directory are optional: cordon and pool filters, EKS Node Termination Handler taints, HPA, KEDA, and Argo CD. The guides link the file you need.
