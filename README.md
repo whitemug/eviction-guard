@@ -17,6 +17,7 @@ A validating webhook on `pods/eviction` denies eviction of opted-in pods until s
 | **[Website](https://whitemug.github.io/eviction-guard/)** | Install command, guides, search |
 | **[What it does](docs/overview.md)** | Product model and non-goals |
 | **[Install](docs/install.md)** | Helm / Kustomize |
+| **[Helm values and manager flags](docs/helm-values.md)** | Chart defaults and manager arguments |
 | **[Configure](docs/configure.md)** | Policies, workloads, signals |
 | **[How-to](docs/howto.md)** | Simulate disruption, gating, troubleshoot |
 | **[Metrics](docs/metrics.md)** | Prometheus gauges / counters |

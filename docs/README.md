@@ -6,6 +6,7 @@ Operator-first guides. Start here:
 |---|---|
 | [Overview](overview.md) | What Eviction Guard does and does not do |
 | [Install](install.md) | Helm / Kustomize, HA, webhook, verify |
+| [Helm values and manager flags](helm-values.md) | Chart defaults and manager arguments |
 | [Configure](configure.md) | Policies, workloads, signals, backends |
 | [How-to](howto.md) | Simulate disruption, eviction gating, troubleshooting |
 | [Metrics](metrics.md) | Prometheus gauges/counters |
