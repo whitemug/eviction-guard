@@ -11,6 +11,8 @@ Eviction Guard runs as a manager Deployment: Policy + Window reconcilers, plus a
 
 ## Helm (recommended)
 
+See [Helm values and manager flags](helm-values.md) for defaults and how the chart configures the manager.
+
 Tagged release:
 
 ```bash

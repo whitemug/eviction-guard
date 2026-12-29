@@ -45,6 +45,11 @@ menu:
       url: /docs/install/
       params:
         blurb: Helm, Kustomize, webhook HA
+    - name: Helm values and manager flags
+      weight: 25
+      url: /docs/helm-values/
+      params:
+        blurb: Chart defaults and manager arguments
     - name: Configure
       weight: 30
       url: /docs/configure/
